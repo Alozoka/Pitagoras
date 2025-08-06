@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora do Teorema de Pitágoras</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #4CAF50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 2em;
+        }
+
+        .container {
+            padding: 20px;
+            max-width: 800px;
+            margin: auto;
+            background-color: white;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .form-group button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .form-group button:hover {
+            background-color: #45a049;
+        }
+
+        .explanation {
+            margin-top: 20px;
+        }
+
+        .result {
+            font-size: 1.2em;
+            color: #4CAF50;
+            margin-top: 20px;
+        }
+
+        footer {
+            text-align: center;
+            background-color: #333;
+            color: white;
+            padding: 10px;
+            position: fixed;
+            width: 100%;
+            bottom: 0;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Teorema de Pitágoras</h1>
+    <p>Calcule a Hipotenusa ou um Cateto de um Triângulo Retângulo</p>
+</header>
+
+<div class="container">
+    <h2>O que é um Triângulo Retângulo?</h2>
+    <p>Um triângulo retângulo é um triângulo que possui um ângulo de 90° (um ângulo reto). As duas linhas que formam esse ângulo são chamadas de catetos e a linha oposta ao ângulo reto é chamada de hipotenusa.</p>
+    
+    <h3>Teorema de Pitágoras</h3>
+    <p>O Teorema de Pitágoras afirma que, em um triângulo retângulo, o quadrado da hipotenusa (a²) é igual à soma dos quadrados dos catetos (b² + c²).</p>
+    <p><strong>Fórmula:</strong> a² = b² + c²</p>
+
+    <h3>Calcule a Hipotenusa ou um Cateto</h3>
+
+    <div class="form-group">
+        <label for="cateto1">Cateto 1 (b):</label>
+        <input type="number" id="cateto1" placeholder="Digite o valor do Cateto 1" required>
+    </div>
+    <div class="form-group">
+        <label for="cateto2">Cateto 2 (c):</label>
+        <input type="number" id="cateto2" placeholder="Digite o valor do Cateto 2" required>
+    </div>
+    <div class="form-group">
+        <label for="hipotenusa">Hipotenusa (a):</label>
+        <input type="number" id="hipotenusa" placeholder="Digite o valor da Hipotenusa" required>
+    </div>
+    <div class="form-group">
+        <button onclick="calcular()">Calcular</button>
+    </div>
+
+    <div class="explanation">
+        <p>Para calcular a hipotenusa, utilizamos a fórmula <strong>a² = b² + c²</strong>. Se você fornecer os valores dos catetos, podemos calcular o valor da hipotenusa.</p>
+        <p>Se você fornecer a hipotenusa e um dos catetos, podemos calcular o outro cateto usando a fórmula inversa.</p>
+    </div>
+
+    <div id="resultado" class="result"></div>
+</div>
+
+<footer>
+    <p>Créditos: Desenvolvido com amor para o aprendizado! <a href="https://pt.wikipedia.org/wiki/Teorema_de_Pit%C3%A1goras" target="_blank" style="color: white;">Saiba mais sobre Pitágoras</a></p>
+</footer>
+
+<script>
+    function calcular() {
+        let cateto1 = parseFloat(document.getElementById("cateto1").value);
+        let cateto2 = parseFloat(document.getElementById("cateto2").value);
+        let hipotenusa = parseFloat(document.getElementById("hipotenusa").value);
+        let resultado = document.getElementById("resultado");
+
+        if (cateto1 && cateto2 && !hipotenusa) {
+            let hipotenusaCalc = Math.sqrt(cateto1 * cateto1 + cateto2 * cateto2);
+            resultado.innerHTML = `A hipotenusa é: <strong>${hipotenusaCalc.toFixed(2)}</strong>`;
+        } else if (hipotenusa && cateto1 && !cateto2) {
+            let cateto2Calc = Math.sqrt(hipotenusa * hipotenusa - cateto1 * cateto1);
+            resultado.innerHTML = `O Cateto 2 é: <strong>${cateto2Calc.toFixed(2)}</strong>`;
+        } else if (hipotenusa && cateto2 && !cateto1) {
+            let cateto1Calc = Math.sqrt(hipotenusa * hipotenusa - cateto2 * cateto2);
+            resultado.innerHTML = `O Cateto 1 é: <strong>${cateto1Calc.toFixed(2)}</strong>`;
+        } else {
+            resultado.innerHTML = "Por favor, preencha dois campos e deixe um em branco para calcular.";
+        }
+    }
+</script>
+
+</body>
+</html>
